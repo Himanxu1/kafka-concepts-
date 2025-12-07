@@ -1,0 +1,31 @@
+{
+  "name": "kafka-order-system",
+  "version": "1.0.0",
+  "description": "E-commerce order processing system using Kafka",
+  "main": "index.js",
+  "scripts": {
+    "producer": "node producers/order-producer.js",
+    "consumer:inventory": "node consumers/inventory-consumer.js",
+    "consumer:email": "node consumers/email-consumer.js",
+    "consumer:analytics": "node consumers/analytics-consumer.js",
+    "consumer:fraud": "node consumers/fraud-consumer.js",
+    "consumer:all": "concurrently \"npm run consumer:inventory\" \"npm run consumer:email\" \"npm run consumer:analytics\" \"npm run consumer:fraud\""
+  },
+  "keywords": [
+    "kafka",
+    "nodejs",
+    "express",
+    "microservices"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "kafkajs": "^2.2.4",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
